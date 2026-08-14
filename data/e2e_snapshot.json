@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-08-14",
+  "timezone": "Asia/Bangkok",
+  "overall_status": "NOT_FULL_E2E_COMPLETE",
+  "source_repository": {
+    "github": "wintermouse05/aic-26",
+    "default_branch": "hcmaic-2026-foundation",
+    "default_head": "3cf5cd99d7525f5b74e126d391b3c20f1eee4a4a"
+  },
+  "integration_heads": {
+    "kis": "8943e81504672ea2f8b40fd8ea7509a92131fae6",
+    "trake": "2042e157e22e4c0701ac7644291474294d3ddc42",
+    "bfe": "c15525264f8b7e87eb0d9487bdb2b3689f928323",
+    "qa_local_only_at_snapshot": "8d03122505a00c371e92e10109a6a80d3a405322"
+  },
+  "tasks": {
+    "keyframes": {
+      "execution_status": "EXECUTED",
+      "quality_status": "COVERAGE_PARTIAL_LONG_SHOT_RISK",
+      "videos": 873,
+      "rows": 233062
+    },
+    "visual": {
+      "execution_status": "EXECUTED",
+      "quality_status": "ENGINEERING_BASELINE",
+      "model_id": "google/siglip2-so400m-patch16-384",
+      "model_revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+      "dimension": 1152,
+      "normalized": true,
+      "index_type": "IndexFlatIP"
+    },
+    "ocr_bm25": {
+      "execution_status": "EXECUTED",
+      "quality_status": "ENGINEERING_BASELINE",
+      "text_keyframes": 220649,
+      "shot_text_rows": 76418
+    },
+    "kis": {
+      "execution_status": "EXECUTED_75_OF_75",
+      "quality_status": "OFFICIAL_FORMULA_REPLICA",
+      "btc_final_score": 0.34933333333333333,
+      "recall_at": {
+        "1": 0.09333333333333334,
+        "5": 0.25333333333333335,
+        "20": 0.4,
+        "50": 0.4666666666666667,
+        "100": 0.5333333333333333
+      },
+      "engineering_mrr": 0.15590586975602003,
+      "wrong_video_count": 37
+    },
+    "trake": {
+      "execution_status": "OFFICIAL_BTC_SCORER_EXECUTED",
+      "quality_status": "OFFICIAL_SCORE_ZERO_CURRENT_RUN",
+      "chains": 18,
+      "events": 56,
+      "visual_only_btc": 0.0,
+      "equal_rrf_btc": 0.0,
+      "visual_only_wrong_video_count": 39,
+      "equal_rrf_wrong_video_count": 24
+    },
+    "qa": {
+      "execution_status": "KAGGLE_VERSION_5_COMPLETE",
+      "script_version_id": 341909581,
+      "quality_status": "EXPLORATORY_SMALL_N",
+      "queries": 11,
+      "logical_evidence_rows": 132,
+      "physical_images": 123,
+      "human_review_count_in_diagnostic": 0,
+      "official_semantic_quality": "UNVALIDATED"
+    },
+    "object_channel": {
+      "execution_status": "NOT_EXECUTED_OBJECT_CATALOG_SCOPE_MISMATCH",
+      "quality_status": "UNVALIDATED",
+      "object_rows": 177321,
+      "uid_overlap_count": 2582,
+      "uid_overlap_rate": 0.014561,
+      "timestamp_match_count": 2327,
+      "enabled": false
+    },
+    "groundtruth": {
+      "execution_status": "EXACT_PTS_R2_VALIDATED",
+      "quality_status": "HUMAN_REVIEWED_RELEASE_COUNTS",
+      "exact_pts_rows": 1244890,
+      "videos": 54,
+      "logical_positives": 142,
+      "kis_queries": 75,
+      "qa_queries": 11,
+      "trake_chains": 18,
+      "trake_events": 56
+    },
+    "bfe": {
+      "execution_status": "DRAFT_PR_OPEN",
+      "quality_status": "REVALIDATION_REQUIRED_AFTER_BASE_CHANGE",
+      "pull_request": 13,
+      "previous_quality_check": "SUCCESS",
+      "previous_windows_check": "SUCCESS",
+      "merge_state_at_snapshot": "UNKNOWN"
+    }
+  },
+  "current_blockers": [
+    "KIS, TRAKE and QA changes are not converged into one canonical integration state.",
+    "QA inference completed, but official semantic quality is not established.",
+    "Keyframe long-shot and slide coverage is not sufficient for a final catalog claim.",
+    "Object artifact identity is incompatible with the authoritative keyframe catalog.",
+    "BFE schema/runtime parity must be revalidated against the current default branch."
+  ]
+}

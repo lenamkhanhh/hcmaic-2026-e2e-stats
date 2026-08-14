@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-08-14",
+  "status": "COVERAGE_PARTIAL_LONG_SHOT_RISK",
+  "catalog": {
+    "videos": 873,
+    "video_hours": 130.6753213888889,
+    "rows": 233062,
+    "effective_sampling_fps": 0.49542211762984906,
+    "keyframes_per_minute": 29.725327057790945,
+    "keyframes_per_video": {
+      "min": 18,
+      "median": 248,
+      "p95": 629.2,
+      "max": 905
+    },
+    "detected_shots_documented": 97811,
+    "represented_shots_in_catalog": 94574,
+    "unexplained_shot_count_difference": 3237,
+    "candidate_frames_before_dedup_documented": 293339,
+    "final_frames": 233062
+  },
+  "integrity": {
+    "faiss_id_unique": true,
+    "faiss_id_contiguous_and_row_equal": true,
+    "duplicate_video_source_frame": 0,
+    "duplicate_zip_member": 0,
+    "frames_outside_recorded_shot": 0,
+    "negative_timestamp_rows": 0,
+    "timestamp_beyond_duration_rows": 0,
+    "max_frame_time_deviation_seconds": 0.0005000000001018634
+  },
+  "gap_seconds": {
+    "median": 1.08,
+    "p90": 3.12,
+    "p95": 4.52,
+    "p99": 12.56,
+    "p999": 118.14736,
+    "max": 705.68,
+    "videos_with_max_gap_gt_10": 413,
+    "videos_with_max_gap_gt_30": 112,
+    "videos_with_max_gap_gt_60": 90,
+    "videos_with_max_gap_gt_600": 4
+  },
+  "long_shots": {
+    "gt_10_seconds": 5192,
+    "gt_30_seconds": 724,
+    "gt_60_seconds": 402,
+    "gt_600_seconds": 21,
+    "max_seconds": 1171.16
+  },
+  "largest_gaps": [
+    {"video_id": "L25_V036", "from_seconds": 242.56, "to_seconds": 948.24, "gap_seconds": 705.68},
+    {"video_id": "L25_V007", "from_seconds": 1861.24, "to_seconds": 2508.84, "gap_seconds": 647.6},
+    {"video_id": "L25_V023", "from_seconds": 240.04, "to_seconds": 873.6, "gap_seconds": 633.56},
+    {"video_id": "L25_V086", "from_seconds": 1489.12, "to_seconds": 2098.12, "gap_seconds": 609.0}
+  ],
+  "kis_positive_coverage": {
+    "queries": 75,
+    "positive_video_present": 75,
+    "exact_positive_is_keyframe": 3,
+    "nearest_within_0_5_seconds": 34,
+    "nearest_within_1_second": 48,
+    "nearest_within_2_seconds": 59,
+    "nearest_within_5_seconds": 67,
+    "nearest_within_10_seconds": 68,
+    "nearest_within_30_seconds": 73,
+    "nearest_within_60_seconds": 74,
+    "max_nearest_distance_seconds": 90.08,
+    "positives_in_shots_gt_10_seconds": 27,
+    "positives_in_shots_gt_60_seconds": 7,
+    "note": "Evaluation diagnostic only. Positive frames must not be force-added to tune the catalog."
+  },
+  "v1_documented_policy": {
+    "shot_detector": "TransNetV2",
+    "boundary_threshold": 0.5,
+    "representative_positions": [0.15, 0.5, 0.85],
+    "max_representatives_per_shot": 3,
+    "phash_hamming_threshold": 5,
+    "jpeg_short_side": 720,
+    "jpeg_quality": 90,
+    "execution_status": "EXECUTED_WITH_PROVENANCE_GAP"
+  },
+  "v2_candidate": {
+    "status": "NOT_EXECUTED",
+    "strategy": "LONG_SHOT_CONTENT_ADAPTIVE_AUGMENTATION",
+    "long_shot_threshold_seconds": 10,
+    "hard_max_retained_gap_seconds": 5,
+    "signals": ["visual_change", "text_layout_change", "sharpness", "forced_max_gap"],
+    "estimated_growth": {
+      "10_second_fallback": {"extra_frames": 12784, "growth_percent": 5.5},
+      "5_second_fallback": {"extra_frames": 29421, "growth_percent": 12.6},
+      "2_second_fallback": {"extra_frames": 80540, "growth_percent": 34.6}
+    }
+  }
+}

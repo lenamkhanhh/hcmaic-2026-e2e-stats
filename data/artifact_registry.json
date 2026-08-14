@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-08-14",
+  "publication_policy": "METADATA_AND_HASHES_ONLY",
+  "artifacts": [
+    {
+      "id": "keyframe_catalog_v1",
+      "kind": "parquet_catalog",
+      "rows": 233062,
+      "videos": 873,
+      "size_bytes": 11289972,
+      "sha256": "0ff21d8f5374317eea740e8d6b3ad082f56b4d341b1f269755f50aa2b67121fb",
+      "quality_status": "COVERAGE_PARTIAL_LONG_SHOT_RISK",
+      "binary_in_public_repo": false
+    },
+    {
+      "id": "siglip2_faiss_v1",
+      "kind": "faiss_index",
+      "rows": 233062,
+      "dimension": 1152,
+      "size_bytes": 1073949741,
+      "sha256": "af9ac785310be2d4c3f2721608291b8b68928126ba92cad7e7aa3c303ca82068",
+      "quality_status": "ENGINEERING_BASELINE",
+      "binary_in_public_repo": false
+    },
+    {
+      "id": "kis_authoritative_run_manifest",
+      "kind": "run_manifest",
+      "size_bytes": 1827,
+      "sha256": "7ac03b6e3cd37be64f5b23a877b26cdad012618832dfe228bd866342d66393c1",
+      "quality_status": "ENGINEERING_PROXY_UNLESS_OFFICIAL_BTC_EXECUTED",
+      "binary_in_public_repo": false
+    },
+    {
+      "id": "kis_formula_replica_metrics",
+      "kind": "metrics",
+      "size_bytes": 911,
+      "sha256": "ba9d476d8d84d3f878f1349c54a1be840a7514048241f783a82e7134e6e9a3cc",
+      "quality_status": "OFFICIAL_FORMULA_REPLICA",
+      "binary_in_public_repo": false
+    },
+    {
+      "id": "trake_authoritative_report",
+      "kind": "evaluation_report",
+      "size_bytes": 15272255,
+      "sha256": "d7bb6c5b92fa534fde195153988e738c58793458011bbedd0e1de871cf828a78",
+      "quality_status": "OFFICIAL_BTC_SCORER_EXECUTED",
+      "binary_in_public_repo": false
+    },
+    {
+      "id": "qa_inference_manifest_341909581",
+      "kind": "inference_manifest",
+      "size_bytes": 2437,
+      "sha256": "1f31da765a032c9be46de762fea728c7668fc87c72f2f08e622eb55b612ba4c2",
+      "execution_status": "COMPLETE",
+      "quality_status": "UNVALIDATED_OFFICIAL_SEMANTIC_QUALITY",
+      "binary_in_public_repo": false
+    },
+    {
+      "id": "qa_diagnostic_metrics_341909581",
+      "kind": "metrics",
+      "size_bytes": 775,
+      "sha256": "e659ce4e1595038eee4bfa60b7eb8e8be698c6eb0884644a4679a0943f9becfd",
+      "quality_status": "EXPLORATORY_SMALL_N",
+      "binary_in_public_repo": false
+    }
+  ]
+}
