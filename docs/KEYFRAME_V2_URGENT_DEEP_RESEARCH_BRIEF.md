@@ -1,7 +1,7 @@
 # HCMAIC 2026 Keyframe v2 — Urgent Deep Research Decision Brief
 
-Snapshot date: **2026-08-14**  
-Decision type: **time-constrained engineering policy selection**  
+Snapshot date: **2026-08-14**
+Decision type: **time-constrained engineering policy selection**
 Requested output: **a cited, decision-ready recommendation, not a generic survey**
 
 ## 1. Decision we need now
@@ -379,4 +379,3 @@ The current keyframe v2 proposal is **ENGINEERING-DESIGN-READY FOR A CONTROLLED 
 its coverage and retrieval quality remain **UNVALIDATED**. The purpose of this research
 is to reduce decision risk and choose the best implementable trade-off now, not to
 mislabel an untested design as proven quality.
-
