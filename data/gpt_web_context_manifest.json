@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "context_date": "2026-08-18",
+  "purpose": "sanitized_prompt_ready_context_for_domain_ocr_asr_visual_object_analysis",
+  "repository": "lenamkhanhh/hcmaic-2026-e2e-stats",
+  "default_branch": "main",
+  "publication_policy": "metadata_research_and_hashes_only",
+  "identity": "frame_uid=video_id:source_frame_idx",
+  "media_info": {
+    "btc_package_name_recorded": "media-info-aic25-b1.zip",
+    "raw_archive_in_public_repo": false,
+    "actual_json_live_verified": false,
+    "schema_fields_recorded_as_expected": [
+      "video_id",
+      "title",
+      "author_or_channel",
+      "description",
+      "keywords",
+      "length",
+      "publish_date",
+      "watch_url_or_url"
+    ],
+    "note": "Field names and coverage of the actual BTC archive require live inspection."
+  },
+  "catalogs": {
+    "v1_snapshot": {
+      "videos": 873,
+      "rows": 233062,
+      "quality_status": "COVERAGE_PARTIAL_LONG_SHOT_RISK"
+    },
+    "dual_merge_20260817": {
+      "unique_frame_uid": 146121,
+      "siglip2_dimension": 1152,
+      "qwen_dimension": 2048,
+      "execution_status": "ENGINEERING_DUAL_INDEX_COMPLETE",
+      "quality_status": "UNVALIDATED"
+    }
+  },
+  "channels": {
+    "siglip2": {
+      "model_id": "google/siglip2-so400m-patch16-384",
+      "revision": "dd658faac399427308559e2c3ac1e99cbe43845d",
+      "dimension": 1152,
+      "index_type": "IndexFlatIP",
+      "status": "ENGINEERING_BASELINE"
+    },
+    "qwen_visual": {
+      "model_id": "Qwen/Qwen3-VL-Embedding-2B",
+      "revision": "9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda",
+      "dimension": 2048,
+      "status": "ENGINEERING_PROXY",
+      "quality_status": "UNVALIDATED"
+    },
+    "asr": {
+      "model_id": "vinai/PhoWhisper-large",
+      "videos_completed": 873,
+      "segment_rows": 14867,
+      "status": "ENGINEERING_PROXY",
+      "quality_status": "UNVALIDATED"
+    },
+    "ocr": {
+      "ppocrv6_canary_frames": 120,
+      "ppocrv6_canary_line_crops": 1147,
+      "ppocrv6_canary_failures": 0,
+      "latin_v5_canary_line_crops": 1127,
+      "latin_v5_canary_failures": 0,
+      "status": "ENGINEERING_PROXY",
+      "quality_status": "UNVALIDATED"
+    },
+    "object": {
+      "model_family": "YOLOE-26L",
+      "pilot_frames": 1000,
+      "pilot_detection_rows": 6927,
+      "failure_count": 0,
+      "status": "ENGINEERING_PROXY",
+      "quality_status": "UNVALIDATED",
+      "domain_class_review": "required"
+    }
+  },
+  "evaluation": {
+    "groundtruth_videos": 54,
+    "groundtruth_exact_pts_rows": 1244890,
+    "kis_queries": 75,
+    "kis_formula_replica_score": 0.34933333333333333,
+    "trake_chains": 18,
+    "trake_events": 56,
+    "trake_current_btc_score": 0.0,
+    "qa_script_version_id": 341909581,
+    "qa_execution": "COMPLETE",
+    "qa_quality": "UNVALIDATED"
+  },
+  "files": [
+    "docs/GPT_WEB_CONTEXT_20260818.md",
+    "docs/GPT_WEB_PROMPT_20260818.md",
+    "data/gpt_web_context_manifest.json",
+    "docs/E2E_STATUS.md",
+    "docs/KEYFRAME_COVERAGE.md",
+    "docs/RESEARCH_BRIEF.md"
+  ],
+  "secrets_scan_policy": "No raw videos, images, OCR/ASR corpora, qrels, model weights, vectors, tokens or absolute local paths."
+}

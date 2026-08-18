@@ -9,6 +9,21 @@ credentials.
 
 Snapshot date: **2026-08-14** (Asia/Bangkok).
 
+## Latest GPT-web context pack
+
+The current sanitized context pack (2026-08-18) is ready for external review:
+
+- [docs/GPT_WEB_CONTEXT_20260818.md](docs/GPT_WEB_CONTEXT_20260818.md) —
+  domain/media-info, OCR, ASR, visual, object and paper evidence.
+- [docs/GPT_WEB_PROMPT_20260818.md](docs/GPT_WEB_PROMPT_20260818.md) —
+  copy-paste prompt for GPT web.
+- [data/gpt_web_context_manifest.json](data/gpt_web_context_manifest.json) —
+  machine-readable counts, model contracts and status labels.
+
+The actual BTC media-info archive is intentionally not copied here. Its
+schema/coverage must be live-verified from the JSON supplied by BTC; this pack
+marks that boundary explicitly rather than inventing missing fields.
+
 ## Current status
 
 | Area | Execution status | Quality/status boundary |
