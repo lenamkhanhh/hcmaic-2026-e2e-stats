@@ -1,6 +1,6 @@
 # HCMAIC 2026 — Object Detection Research Context
 
-Ngày: 2026-08-18  
+Ngày: 2026-08-18
 Phạm vi: **chỉ object detection/object metadata**, không nghiên cứu lại OCR, ASR,
 keyframe hay embedding trừ khi chúng là dependency trực tiếp của object channel.
 
