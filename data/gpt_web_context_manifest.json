@@ -10,8 +10,48 @@
     "btc_package_name_recorded": "media-info-aic25-b1.zip",
     "raw_archive_in_public_repo": false,
     "actual_json_live_verified": false,
+    "local_json_audit": {
+      "status": "ENGINEERING_PROXY",
+      "files_seen": 873,
+      "valid_json_files": 873,
+      "parse_failures": 0,
+      "video_id_in_json": false,
+      "description_missing_files": 3,
+      "empty_keyword_files": 2,
+      "unique_titles": 873,
+      "unique_watch_urls": 873,
+      "unique_thumbnail_urls": 873,
+      "total_length_seconds": 470428,
+      "publish_date_min": "10/04/2020",
+      "publish_date_max": "10/10/2024",
+      "author_channel_count": 7,
+      "collection_video_counts": {
+        "L21": 29,
+        "L22": 31,
+        "L23": 25,
+        "L24": 43,
+        "L25": 88,
+        "L26": 498,
+        "L27": 16,
+        "L28": 24,
+        "L29": 23,
+        "L30": 96
+      },
+      "note": "Local BTC-provided snapshot audit; remote archive/version and canonical video_id mapping remain unverified."
+    },
+    "observed_schema_fields": [
+      "author",
+      "channel_id",
+      "channel_url",
+      "description",
+      "keywords",
+      "length",
+      "publish_date",
+      "thumbnail_url",
+      "title",
+      "watch_url"
+    ],
     "schema_fields_recorded_as_expected": [
-      "video_id",
       "title",
       "author_or_channel",
       "description",
@@ -20,7 +60,7 @@
       "publish_date",
       "watch_url_or_url"
     ],
-    "note": "Field names and coverage of the actual BTC archive require live inspection."
+    "note": "The 10 observed keys are from a local audit; video_id is inferred from filename/mapping, not read from JSON."
   },
   "catalogs": {
     "v1_snapshot": {

@@ -22,7 +22,7 @@ liên quan nhau:
 - **UNVALIDATED**: chưa có qrels/benchmark được duyệt hoặc chưa live-verify.
 - Không dùng `COMPLETE`, row count, vector norm hay hash để kết luận model tốt.
 
-## 1. BTC media-info và domain: điều đã biết, điều còn thiếu
+## 1. BTC media-info và domain: local audit đã có, remote archive vẫn cần đối chiếu
 
 ### 1.1 Gói dữ liệu BTC đã được kiểm kê
 
@@ -35,26 +35,61 @@ Snapshot kiểm kê BTC được ghi trong tài liệu team:
 - Link nguồn dữ liệu keyframe/video/media-info do BTC ghi nhận:
   [AIC data server](https://aic-data.ledo.io.vn/).
 
-### 1.2 Schema media-info có thể sử dụng
+### 1.2 Kết quả audit JSON local (ENGINEERING_PROXY)
 
-Tài liệu kiểm kê BTC mô tả nhóm field cần dùng: `video_id` (thường nằm ở
-tên file hoặc mapping ngoài), `title`, `author/channel`, `description`,
-`keywords`, `length`, `publish_date`, `watch_url/URL`. Một fixture JSON
-mẫu trong codebase chỉ xác nhận các field `title`, `author`, `length`,
-`publish_date`, `watch_url`; **tên field và độ phủ của archive thật chưa
-được live-verify trong lượt này**.
+Thread `OCR (3)` đã parse trực tiếp snapshot JSON BTC-provided trong workspace;
+đây là bằng chứng local, không phải xác nhận mới từ remote AIC server:
+
+- `873/873` file JSON parse thành công, `0` file lỗi.
+- Mỗi file có 10 key: `author`, `channel_id`, `channel_url`, `description`,
+  `keywords`, `length`, `publish_date`, `thumbnail_url`, `title`, `watch_url`.
+- `description` thiếu ở đúng 3 file: `L27_V009`, `L27_V010`, `L27_V014`.
+- `keywords` rỗng ở 2 file: `L29_V001`, `L29_V002`; các field định danh/thời
+  lượng/ngày/title/url đều có trong audit.
+- `title`, `watch_url` và `thumbnail_url` đều unique (`873/873`).
+- Tổng `length`: `470,428` giây (xấp xỉ `130.67` giờ); ngày phát hành trong
+  snapshot trải từ `10/04/2020` đến `10/10/2024`; có 7 author/channel.
+
+Phân bố collection (số video; tổng giờ) là:
+
+| Collection | Video | Giờ | Working interpretation |
+|---|---:|---:|---|
+| L21 | 29 | 8.87 | tin tức buổi sáng |
+| L22 | 31 | 10.20 | tin tức buổi chiều |
+| L23 | 25 | 2.70 | đua xe đạp/thể thao |
+| L24 | 43 | 6.15 | lân sư rồng/truyền thống |
+| L25 | 88 | 36.23 | giáo dục/ôn thi |
+| L26 | 498 | 43.79 | ẩm thực/nấu ăn |
+| L27 | 16 | 2.62 | du lịch/trải nghiệm Việt Nam |
+| L28 | 24 | 7.58 | Mekong/du lịch văn hóa |
+| L29 | 23 | 6.84 | Mekong/thiên nhiên/làng nghề |
+| L30 | 96 | 5.69 | phóng sự/xã hội/người thật |
+
+Gộp để routing thử nghiệm: tin tức/xã hội `156` video (`24.76` giờ), giáo
+dục `88` (`36.23` giờ), thể thao/truyền thống `68` (`8.85` giờ), ẩm thực
+`498` (`43.79` giờ), và du lịch/văn hóa/thiên nhiên `63` (`17.04` giờ).
+Các nhóm này là **ENGINEERING taxonomy**, không phải frame label hay qrels.
+
+### 1.3 Schema và giới hạn diễn giải
+
+Snapshot JSON **không có `video_id` trong 10 key quan sát được**; identity
+video phải được lấy từ tên file/mapping ngoài rồi kiểm tra join. `length` là
+metadata video (giây), không thay thế timestamp/PTS của frame. `author`,
+`channel_id`, `title`, `description` và `keywords` là prior để route/stratify,
+không phải ground truth nội dung của một frame.
 
 Vì vậy:
 
-- Không được suy ra domain chỉ từ `title` hoặc chỉ từ collection `L21…L30`.
+- Không được suy ra domain chỉ từ `title` hoặc chỉ từ collection `L21…L30`;
+  audit cho thấy collection rất hữu ích nhưng vẫn là prior.
 - Phải đo missingness từng field và mapping `media-info -> video_id` trước.
-- `length` là metadata video (giây), không thay thế timestamp/PTS của frame.
-- `author/channel/description/keywords` là prior để route/stratify, không phải
-  ground truth nội dung của một frame.
+- Các author/channel thực tế trong audit gồm `60 Giây Official`, `HTV Sports`,
+  `Báo Thanh Niên`, `ViVU TV`, `HTV Giải Trí`, `HTV Entertainment`, và
+  `Báo Tuổi Trẻ`; cần kiểm tra boilerplate trước khi dùng làm feature.
 - Nếu JSON thật được đưa vào GPT web, cần lập bảng phân bố field, ngôn ngữ,
   số token, trùng title/channel và video không có media-info trước khi clustering.
 
-### 1.3 Cách kiểm tra domain nên yêu cầu GPT web
+### 1.4 Cách kiểm tra domain nên yêu cầu GPT web
 
 GPT web nên làm theo thứ tự:
 
@@ -237,14 +272,15 @@ nguồn semantic truth duy nhất:
    PaddleOCR-VL theo từng domain? Cần test diacritic/number/formula nào?
 6. Cách fuse metadata prior với SigLIP2/Qwen/OCR/ASR/object mà không leakage,
    không dùng raw-score cộng thẳng, và đo bằng KIS/QA/TRAKE qrels?
-7. Chỉ ra mọi assumption vì media-info archive thật chưa được live-verify
-   trong context này.
+7. Chỉ ra mọi assumption; local audit đã có nhưng remote archive/version và
+   mapping `video_id` canonical vẫn phải được đối chiếu nếu GPT web được đưa
+   JSON/archive khác.
 
 ## 7. Không được kết luận từ pack này
 
 - Không kết luận pipeline full đã xong.
 - Không gọi OCR/object/embedding `quality COMPLETE` chỉ vì notebook chạy.
-- Không coi domain tag từ title/channel là nhãn frame.
+- Không coi domain tag từ title/channel/collection là nhãn frame.
 - Không đổi qrels/labels để làm score đẹp.
 - Không publish raw video, image, OCR corpus, transcript, model weight, vector
   index, query/qrels riêng tư hoặc credential.
@@ -258,6 +294,7 @@ nguồn semantic truth duy nhất:
   [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR),
   [BGE-M3](https://github.com/FlagOpen/FlagEmbedding/tree/master/research/BGE_M3).
 
-Các đường dẫn local, raw archive và token không được đưa vào public repo. Nếu
-GPT web cần inspect JSON cụ thể, người dùng phải đính kèm hoặc cung cấp URL
-public của JSON/archive; không suy đoán phần thiếu.
+Các đường dẫn local, raw archive và token không được đưa vào public repo. Local
+media-info audit ở trên không thay thế kiểm tra archive remote; nếu GPT web cần
+inspect JSON cụ thể hoặc xác nhận mapping file/version, người dùng phải đính
+kèm hoặc cung cấp URL public của JSON/archive; không suy đoán phần thiếu.

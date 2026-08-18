@@ -3,14 +3,17 @@
 Đọc toàn bộ file
 [GPT_WEB_CONTEXT_20260818.md](GPT_WEB_CONTEXT_20260818.md) trước khi trả lời.
 
-Anh đang xây hệ thống retrieval video HCMAIC 2026 (Bảng A). Hãy phân tích
-**domain của corpus từ media-info JSON thật** kết hợp với evidence OCR/ASR/
-visual/object trong context pack. Không tự điền field hoặc số liệu mà JSON
-không có.
+Anh đang xây hệ thống retrieval video HCMAIC 2026 (Bảng A). Context pack đã
+bao gồm một **local audit ENGINEERING_PROXY** của 873 media-info JSON BTC-
+provided; hãy kiểm tra/đối chiếu nó nếu anh cung cấp JSON hoặc archive cụ thể.
+Phân tích domain kết hợp với evidence OCR/ASR/visual/object. Không tự điền
+field hoặc số liệu mà input không có.
 
 Hãy trả lời theo cấu trúc:
 
-1. **Data audit**: coverage/missingness/schema, mapping video_id, duration,
+1. **Data audit**: bắt đầu từ baseline 873 JSON, 10 observed fields, 3 missing
+   descriptions và 2 empty keyword lists trong local audit; sau đó kiểm tra
+   coverage/missingness/schema, mapping video_id, duration,
    channel/title/description/keywords; chỉ ra field nào có thể là domain signal
    và field nào có nguy cơ boilerplate.
 2. **Domain taxonomy có confidence**: nhóm domain, bằng chứng, ví dụ, và phần
@@ -34,6 +37,6 @@ Bắt buộc:
 - Phân biệt OFFICIAL, ENGINEERING_PROXY, UNVALIDATED.
 - Giữ identity frame_uid=video_id:source_frame_idx; không dùng faiss_row.
 - Không chỉnh qrels/labels để cải thiện điểm.
-- Nêu rõ mọi assumption và yêu cầu anh đưa media-info JSON/URL nếu context chưa
-  đủ.
+- Nêu rõ mọi assumption; yêu cầu anh đưa media-info JSON/URL nếu cần xác nhận
+  remote archive/version hoặc mapping `video_id` canonical.
 - Chỉ trích dẫn nguồn primary/public; không đọc hay yêu cầu secret.

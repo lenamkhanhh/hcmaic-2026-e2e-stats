@@ -20,9 +20,10 @@ The current sanitized context pack (2026-08-18) is ready for external review:
 - [data/gpt_web_context_manifest.json](data/gpt_web_context_manifest.json) —
   machine-readable counts, model contracts and status labels.
 
-The actual BTC media-info archive is intentionally not copied here. Its
-schema/coverage must be live-verified from the JSON supplied by BTC; this pack
-marks that boundary explicitly rather than inventing missing fields.
+The actual BTC media-info archive is intentionally not copied here. A local
+audit of the BTC-provided JSON is now recorded in the context pack; remote
+archive/version and canonical `video_id` mapping still require explicit
+revalidation when a different JSON/archive is supplied.
 
 ## Current status
 
